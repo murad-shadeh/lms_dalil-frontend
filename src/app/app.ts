@@ -3,9 +3,14 @@ import { RouterOutlet } from '@angular/router';
 import { Header } from './Pages/header/header';
 import { Footer } from './Pages/footer/footer';
 import { FormsModule } from '@angular/forms';
+import { Home } from './Pages/home/home';
+import { Features } from './Pages/features/features';
+import { About } from './Pages/about/about';
+import { Pricing } from './Pages/pricing/pricing';
+import { Contact } from './Pages/contact/contact';
 
 @Component({
-  imports: [RouterOutlet, Header, Footer, FormsModule],
+  imports: [RouterOutlet, Header, Footer, FormsModule, Home, Features, About, Pricing, Contact],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
