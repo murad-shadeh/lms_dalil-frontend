@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Header } from './Pages/header/header';
-import { Footer } from './Pages/footer/footer';
+import { Header } from './Layout/header/header';
+import { Footer } from './Layout/footer/footer';
 import { FormsModule } from '@angular/forms';
 import { Home } from './Pages/home/home';
 import { Features } from './Pages/features/features';
