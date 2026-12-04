@@ -1,53 +1,6 @@
 <section id="home" class="hero-section-wrapper-5">
   <app-header></app-header>
-  <app-home></app-home>
 </section>
-<section id="about" class="about-section about-style-4">
-  <app-about></app-about>
-</section>
-<section id="feature" class="feature-section feature-style-5">
-  <app-features></app-features>
-</section>
-<section id="pricing" class="pricing-section pricing-style-4 bg-light">
-  <app-pricing></app-pricing>
-</section>
-<section id="contact" class="contact-section contact-style-3">
-  <app-contact></app-contact>
-</section>
-<!-- the old way -->
-<!-- <input type="text" value="{{ stdName }}" (change)="handleChange($event)" />
 
-
-  <input type="email" value="{{ email }}" />
-  <input type="number" value="{{ salary }}" /> -->
-
-<!-- two-way data binding -- import(FormsModule)  -->
-<!-- the correct way to use for many forms data -->
-<!-- we will use banana in a box way (read and write on them)-->
-<!-- <input type="text" [(ngModel)]="stdName" /> -->
-<!-- <input type="text" [(ngModel)]="stdName" (ngModelChange)="handleChange($event)" />
-  <input type="email" [(ngModel)]="email" />
-  <input type="number" [(ngModel)]="salary" />
-  <p>Student Name: {{ stdName }}</p>
-  <p>Email: {{ email }}</p>
-  <p>Salary: {{ salary }}</p>
-
-  <button (click)="clear()">Clear</button> -->
-
-<!-- three types of the one way binding -->
-<!-- interpolation binding -->
-<!-- <p>Student Name: {{ stdName }}</p>
-  <p>Course: {{ course }}</p> -->
-<!-- <p>Age: {{ age }}</p> -->
-
-<!-- property binding -->
-<!-- and event binding -->
-<!-- <img [src]="imgUrl" alt="Academy Logo" width="150" />
-  <button [disabled]="isDisabled" (click)="handleCount()">Enroll Now</button>
-
-  <p>Clicked: {{ clickCount }}</p>
-
-   template reference variable -->
-<!-- <input #myInput type="text" placeholder="Enter your name" />
-  <button (click)="myInput.focus()">Focus Input</button> -->
+<router-outlet></router-outlet>
 <app-footer></app-footer>
