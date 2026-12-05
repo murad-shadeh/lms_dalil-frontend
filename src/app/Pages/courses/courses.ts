@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 interface Course {
   id: number;
   name: string;
@@ -10,7 +10,7 @@ interface Course {
 }
 
 @Component({
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   selector: 'app-courses',
   styleUrl: './courses.css',
   templateUrl: './courses.html',
@@ -31,6 +31,9 @@ export class Courses {
   clearFilter() {
     this.category = '';
     this.router.navigate(['/courses']);
+  }
+  goToCourseDetails(courseId: number) {
+    this.router.navigateByUrl(`/courses/${courseId}`); // here I can send the full url
   }
   // get filter courses based on category
   get filteredCourses(): Course[] {
