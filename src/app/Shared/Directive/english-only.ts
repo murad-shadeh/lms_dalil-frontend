@@ -4,17 +4,16 @@ import { Directive, HostListener } from '@angular/core';
   selector: '[appEnglishOnly]',
 })
 export class EnglishOnly {
-  // -- Driectives Lab --
+  // Driectives lab
   private readonly allowedCharRegex = /^[a-zA-Z0-9 .,\-_@]$/;
   private readonly disallowedGlobalRegex = /[^a-zA-Z0-9 .,\-_@]/g;
 
   @HostListener('keydown', ['$event'])
   onKeydown(event: KeyboardEvent): void {
-    // Allow Ctrl/Cmd shortcuts (A, C, V, X, Z)
+    // Allowing Ctrl/Cmd shortcuts like ..(A, C, V, X, Z)
     if (event.ctrlKey || event.metaKey) {
       return;
     }
-    // Allow navigation and editing keys
     const navigationKeys = [
       'Backspace',
       'Delete',

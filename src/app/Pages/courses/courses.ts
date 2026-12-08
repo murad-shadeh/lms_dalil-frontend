@@ -1,16 +1,21 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, SlicePipe, UpperCasePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { StatusPipe } from '../../Shared/Pipes/status-pipe';
+import { TruncatePipe } from '../../Shared/Pipes/truncate-pipe';
 interface Course {
   id: number;
   name: string;
   price: number;
   category: string;
   description: string;
+  startDate: Date;
+  discount?: number;
+  isActive?: boolean;
 }
 
 @Component({
-  imports: [CommonModule],
+  imports: [CommonModule, UpperCasePipe, SlicePipe, StatusPipe, TruncatePipe],
   selector: 'app-courses',
   styleUrl: './courses.css',
   templateUrl: './courses.html',
@@ -19,6 +24,7 @@ export class Courses {
   private route = inject(ActivatedRoute); //  can have the info of the active route now.
   private router = inject(Router); // read the data in the link and the navigation
   private category = this.route.snapshot.queryParamMap.get('category');
+  totalRevenue: number = 3.56789;
   // filterBy function
   filterBy(selectedCategory: string) {
     this.category = selectedCategory;
@@ -49,44 +55,63 @@ export class Courses {
       name: 'Angular',
       price: 100,
       category: 'FS',
-      description: 'Learn Angular from scratch',
+      description: 'Learn Angular from scratch', // 26 chars
+      startDate: new Date('2026-01-01'),
+      discount: 0.25,
+      isActive: true,
     },
     {
       id: 2,
       name: 'React',
       price: 120,
       category: 'FS',
-      description: 'Learn React from scratch',
+      description: 'Learn React and modern hooks from scratch', // 41 chars
+      startDate: new Date('2026-02-01'),
+      discount: 0.3,
+      isActive: true,
     },
     {
       id: 3,
       name: 'Vue',
       price: 90,
       category: 'Web Development',
-      description: 'Learn Vue from scratch',
+      description: 'Learn Vue.js from scratch and build reactive single-page web applications', // 73 chars
+      startDate: new Date('2026-03-01'),
+      discount: 0.35,
+      isActive: true,
     },
     {
       id: 4,
       name: 'Node.js',
       price: 80,
       category: 'Backend Development',
-      description: 'Learn Node.js from scratch',
+      description: 'Build scalable REST APIs and backend services with Node.js and Express', // 70 chars
+      startDate: new Date('2026-04-01'),
+      discount: 0.25,
+      isActive: true,
     },
     {
       id: 5,
       name: 'Python',
       price: 50,
       category: 'Programming Language',
-      description: 'Learn Python from scratch',
+      description: 'Master Python fundamentals and data structures', // 46 chars
+      startDate: new Date('2026-05-01'),
+      discount: 0.2,
+      isActive: true,
     },
     {
       id: 6,
       name: 'QA',
       price: 130,
       category: 'QA',
-      description: 'Learn QA from scratch',
+      description: 'Learn QA from scratch', // 21 chars
+      startDate: new Date('2026-06-01'),
+      discount: 0.25,
+      isActive: false,
     },
   ];
+
   // getCardClass
   getCardClass(course: Course): string {
     if (course.price > 100) {

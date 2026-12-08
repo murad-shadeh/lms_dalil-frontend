@@ -38,11 +38,16 @@
             <button (click)="goToCourseDetails(item.id)">View Details</button>
             <!-- <a [routerLink]="['/courses', item.id]"> View Details </a> -->
             <div class="content">
-              <h5>{{ item.name }}</h5>
-              <p>{{ item.description }}</p>
+              <h5>{{ item.name | titlecase }}</h5>
+              <p>{{ item.description | truncate }}</p>
+              <p>Status: {{ item.isActive ?? false | status }}</p>
+              <!-- pipe chaining -->
+              <p>This course will start on {{ item.startDate | date: 'fullDate' | uppercase }}</p>
               @let totalPrice = item.price * 1.16;
-              <p>${{ item.price.toFixed(2) }}</p>
-              <p>Total Price (with tax): ${{ totalPrice.toFixed(2) }}</p>
+              <p>{{ '' + item.price.toFixed(2) | currency: 'JOD' : 'symbol' : '1.2-2' }}</p>
+              <p>Total Price (with tax): {{ totalPrice.toFixed(2) }}</p>
+              <p>Discount: {{ item.discount | percent }}</p>
+              <p>Revenue: {{ totalRevenue | number: '1.2-3' }}</p>
               @if (item.price > 100) {
                 <p>Level: Premium Course</p>
               } @else if (item.price > 50) {
