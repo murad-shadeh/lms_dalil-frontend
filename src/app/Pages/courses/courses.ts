@@ -1,8 +1,10 @@
-import { CommonModule, SlicePipe, UpperCasePipe } from '@angular/common';
-import { Component, computed, inject, OnInit, Signal, signal } from '@angular/core';
+import { CommonModule, isPlatformBrowser, UpperCasePipe } from '@angular/common';
+import { Component, computed, inject, OnInit, signal, effect, PLATFORM_ID } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StatusPipe } from '../../Shared/Pipes/status-pipe';
 import { TruncatePipe } from '../../Shared/Pipes/truncate-pipe';
+
+// importing iplatformbrowser and platform id to recognize local storage
 interface Course {
   id: number;
   name: string;
@@ -15,12 +17,26 @@ interface Course {
 }
 
 @Component({
-  imports: [CommonModule, UpperCasePipe, SlicePipe, StatusPipe, TruncatePipe],
+  imports: [CommonModule, UpperCasePipe, StatusPipe, TruncatePipe],
   selector: 'app-courses',
   styleUrl: './courses.css',
   templateUrl: './courses.html',
 })
 export class Courses implements OnInit {
+  // lecture 6 lab..
+  private platformId = inject(PLATFORM_ID);
+  cart = signal<Course[]>(this.loadCart());
+  constructor() {
+    effect(() => {
+      if (isPlatformBrowser(this.platformId)) {
+        localStorage.setItem('cart', JSON.stringify(this.cart()));
+      }
+    });
+  }
+
+  cartCount = computed(() => this.cart().length);
+  cartTotal = computed(() => this.cart().reduce((total, course) => total + course.price, 0)); // reduceing to one value returned
+
   private route = inject(ActivatedRoute); //  can have the info of the active route now.
   private router = inject(Router); // read the data in the link and the navigation
   private category = signal(this.route.snapshot.queryParamMap.get('category'));
@@ -37,6 +53,22 @@ export class Courses implements OnInit {
   clearFilter() {
     this.category.set('');
     this.router.navigate(['/courses']);
+  }
+  // add to cart
+  addToCart(course: Course): void {
+    this.cart.update((currentCart) => [...currentCart, course]);
+  }
+  // load cart
+  loadCart(): Course[] {
+    if (isPlatformBrowser(this.platformId)) {
+      const savedCart = localStorage.getItem('cart');
+      return savedCart ? JSON.parse(savedCart) : [];
+    }
+    return [];
+  }
+  // bonus from me
+  deleteCart(): void {
+    this.cart.set([]);
   }
   goToCourseDetails(courseId: number) {
     this.router.navigateByUrl(`/courses/${courseId}`); // here I can send the full url

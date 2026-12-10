@@ -1,5 +1,12 @@
 <section id="feature" class="feature-section feature-style-5">
   <div class="container">
+    <!-- lab 6  -->
+    <div class="cart-summary text-end mb-4">
+      <h5 style="text-align: center">🛒 Cart Items: {{ cartCount() }}</h5>
+      <h5 style="text-align: center">
+        Total: {{ cartTotal() | currency: 'JOD' : 'symbol' : '1.2-2' }}
+      </h5>
+    </div>
     <div class="row justify-content-center">
       <div class="col-xxl-5 col-xl-5 col-lg-7 col-md-8">
         <div class="section-title text-center mb-60">
@@ -16,6 +23,7 @@
     <button (click)="filterBy('QA')">Quality Assurance</button>
     <button (click)="filterBy('DS')">Data Science</button>
     <button (click)="clearFilter()">All Courses</button>
+    <button (click)="deleteCart()">Clear cart</button>
     <div class="row">
       @for (item of filteredCourses(); track item.id) {
         <div class="col-lg-4 col-md-6" [ngClass]="getCardClass(item)">
@@ -36,6 +44,7 @@
               </svg>
             </div>
             <button (click)="goToCourseDetails(item.id)">View Details</button>
+            <button (click)="addToCart(item)">Add to Cart</button>
             <!-- <a [routerLink]="['/courses', item.id]"> View Details </a> -->
             <div class="content">
               <h5>{{ item.name | titlecase }}</h5>
