@@ -31,5 +31,10 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./Pages/course-details/course-details.routes').then((m) => m.courseDetailsRoutes),
   },
+  // exercise
+  {
+    path: 'admin',
+    loadChildren: () => import('./Pages/admin/admin.routes').then((m) => m.adminRoutes),
+  },
   { path: '**', component: NotFound },
 ];

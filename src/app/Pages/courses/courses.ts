@@ -1,5 +1,5 @@
 import { CommonModule, SlicePipe, UpperCasePipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, OnInit, Signal, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StatusPipe } from '../../Shared/Pipes/status-pipe';
 import { TruncatePipe } from '../../Shared/Pipes/truncate-pipe';
@@ -20,14 +20,14 @@ interface Course {
   styleUrl: './courses.css',
   templateUrl: './courses.html',
 })
-export class Courses {
+export class Courses implements OnInit {
   private route = inject(ActivatedRoute); //  can have the info of the active route now.
   private router = inject(Router); // read the data in the link and the navigation
-  private category = this.route.snapshot.queryParamMap.get('category');
+  private category = signal(this.route.snapshot.queryParamMap.get('category'));
   totalRevenue: number = 3.56789;
   // filterBy function
   filterBy(selectedCategory: string) {
-    this.category = selectedCategory;
+    this.category.set(selectedCategory);
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { category: selectedCategory },
@@ -35,21 +35,28 @@ export class Courses {
     });
   }
   clearFilter() {
-    this.category = '';
+    this.category.set('');
     this.router.navigate(['/courses']);
   }
   goToCourseDetails(courseId: number) {
     this.router.navigateByUrl(`/courses/${courseId}`); // here I can send the full url
   }
   // get filter courses based on category
-  get filteredCourses(): Course[] {
+  filteredCourses = computed(() => {
+    console.log('filtering courses...');
     if (!this.category) {
-      return this.courses;
+      return this.courses();
     }
-    return this.courses.filter((course) => course.category === this.category);
+    return this.courses().filter((course) => course.category === this.category());
+  });
+
+  ngOnInit(): void {
+    setTimeout(() => {
+      this.addCourse();
+    }, 3000);
   }
 
-  courses: Course[] = [
+  courses = signal<Course[]>([
     {
       id: 1,
       name: 'Angular',
@@ -110,7 +117,23 @@ export class Courses {
       discount: 0.25,
       isActive: false,
     },
-  ];
+  ]);
+  coursesCount = computed(() => this.courses().length); // computer returns a signal
+  addCourse(): void {
+    this.courses.update((val) => [
+      ...val,
+      {
+        id: 7,
+        name: 'SQL',
+        price: 110,
+        category: 'FS',
+        description: 'Learn SQL from scratch', // 21 chars
+        startDate: new Date('2026-06-07'),
+        discount: 0.25,
+        isActive: false,
+      },
+    ]);
+  }
 
   // getCardClass
   getCardClass(course: Course): string {
