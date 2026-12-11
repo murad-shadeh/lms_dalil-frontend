@@ -1,4 +1,5 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { CourseService } from '../../Core/Services/course-service';
 
 @Component({
   imports: [],
@@ -7,6 +8,8 @@ import { Component, OnInit, signal } from '@angular/core';
   templateUrl: './home.html',
 })
 export class Home implements OnInit {
+  private courseService = inject(CourseService);
+  courses = this.courseService.getCourses();
   // oninit I can use it to call a timer , angular calls the home component
   ngOnInit(): void {
     setTimeout(() => {
